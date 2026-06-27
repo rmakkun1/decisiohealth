@@ -1,0 +1,464 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans, system-ui, sans-serif); }
+
+.dh-root {
+  background: #f0f4f8;
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+.dh-header {
+  background: #0f2d5c;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.dh-logo-area { display: flex; align-items: center; gap: 12px; }
+.dh-logo-mark {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: #3a8fe8;
+  display: flex; align-items: center; justify-content: center;
+}
+.dh-logo-mark i { color: #fff; font-size: 20px; }
+.dh-brand-name { color: #fff; font-size: 17px; font-weight: 500; }
+.dh-brand-sub { color: #7fb3e8; font-size: 12px; margin-top: 1px; }
+.dh-header-right { display: flex; align-items: center; gap: 12px; }
+.dh-badge {
+  background: #1e4a8a;
+  color: #7fb3e8;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 0.5px solid #3a8fe8;
+}
+.dh-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #1e4a8a;
+  display: flex; align-items: center; justify-content: center;
+  color: #7fb3e8; font-size: 13px; font-weight: 500;
+}
+
+.dh-main { padding: 1.25rem 1.5rem; }
+
+.dh-section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #5c7a9e;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+}
+
+.dh-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+.dh-kpi {
+  background: #fff;
+  border-radius: 12px;
+  border: 0.5px solid #d0dcec;
+  padding: 1rem 1.1rem;
+}
+.dh-kpi-label { font-size: 12px; color: #5c7a9e; margin-bottom: 6px; line-height: 1.3; }
+.dh-kpi-value { font-size: 26px; font-weight: 500; color: #0f2d5c; line-height: 1; }
+.dh-kpi-sub { font-size: 11px; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+.dh-kpi-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 7px; border-radius: 10px; font-size: 11px; font-weight: 500;
+}
+.badge-danger { background: #fde8e8; color: #a02020; }
+.badge-warning { background: #fff3d6; color: #8a5e00; }
+.badge-success { background: #e3f5ec; color: #1a6e3a; }
+.badge-info { background: #e6f1fb; color: #1558a0; }
+.kpi-accent-line { height: 3px; border-radius: 2px; margin-bottom: 10px; }
+
+.dh-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.dh-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 0.5px solid #d0dcec;
+  padding: 1.1rem 1.25rem;
+}
+.dh-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.dh-card-title { font-size: 14px; font-weight: 500; color: #0f2d5c; }
+.dh-card-chip {
+  font-size: 11px; padding: 3px 8px; border-radius: 8px;
+  background: #e6f1fb; color: #1558a0; border: 0.5px solid #b5d4f4;
+}
+
+.chart-wrap { position: relative; width: 100%; height: 220px; }
+
+.dh-rec-list { display: flex; flex-direction: column; gap: 8px; }
+.dh-rec-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: 8px;
+  border: 0.5px solid #d0dcec;
+}
+.dh-rec-icon {
+  width: 30px; height: 30px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.dh-rec-icon i { font-size: 16px; }
+.rec-red .dh-rec-icon { background: #fde8e8; }
+.rec-red .dh-rec-icon i { color: #a02020; }
+.rec-amber .dh-rec-icon { background: #fff3d6; }
+.rec-amber .dh-rec-icon i { color: #8a5e00; }
+.rec-blue .dh-rec-icon { background: #e6f1fb; }
+.rec-blue .dh-rec-icon i { color: #1558a0; }
+.rec-teal .dh-rec-icon { background: #e1f5ee; }
+.rec-teal .dh-rec-icon i { color: #0f6e56; }
+.dh-rec-content { flex: 1; }
+.dh-rec-title { font-size: 13px; font-weight: 500; color: #0f2d5c; margin-bottom: 2px; }
+.dh-rec-desc { font-size: 12px; color: #5c7a9e; line-height: 1.4; }
+.dh-rec-priority {
+  font-size: 10px; padding: 2px 6px; border-radius: 6px; font-weight: 500; white-space: nowrap;
+}
+.p-high { background: #fde8e8; color: #a02020; }
+.p-med { background: #fff3d6; color: #8a5e00; }
+.p-low { background: #e3f5ec; color: #1a6e3a; }
+
+.dh-signals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dh-signal-item {
+  padding: 10px 12px; border-radius: 8px;
+  border: 0.5px solid #d0dcec;
+  background: #f8fbff;
+}
+.dh-signal-label { font-size: 11px; color: #5c7a9e; margin-bottom: 4px; }
+.dh-signal-row { display: flex; align-items: center; justify-content: space-between; }
+.dh-signal-val { font-size: 18px; font-weight: 500; color: #0f2d5c; }
+.dh-signal-bar-wrap { width: 100%; height: 4px; background: #d0dcec; border-radius: 2px; margin-top: 6px; }
+.dh-signal-bar { height: 4px; border-radius: 2px; }
+
+.dh-uncertainty-card {
+  background: #f0f6ff;
+  border: 0.5px solid #b5d4f4;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.dh-uncertainty-title { font-size: 13px; font-weight: 500; color: #0f2d5c; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.dh-uncertainty-title i { color: #3a8fe8; font-size: 16px; }
+.dh-uncertainty-body { font-size: 12px; color: #3d5a80; line-height: 1.6; }
+.dh-uncertainty-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dh-tag {
+  font-size: 11px; padding: 3px 9px; border-radius: 10px;
+  background: #dceefe; color: #1558a0; border: 0.5px solid #b5d4f4;
+}
+
+.dh-disclaimer {
+  font-size: 11px; color: #7a96b8; text-align: center;
+  padding: 0 1.5rem;
+  line-height: 1.5;
+}
+</style>
+
+<h2 class="sr-only">DecisioHealth — Healthcare Demand Forecasting Dashboard showing KPIs, hospitalization forecast chart, resource recommendations, and public health signals.</h2>
+
+<div class="dh-root">
+  <div class="dh-header">
+    <div class="dh-logo-area">
+      <div class="dh-logo-mark" aria-hidden="true"><i class="ti ti-activity-heartbeat"></i></div>
+      <div>
+        <div class="dh-brand-name">DecisioHealth</div>
+        <div class="dh-brand-sub">Healthcare Demand Forecasting Dashboard</div>
+      </div>
+    </div>
+    <div class="dh-header-right">
+      <span class="dh-badge"><i class="ti ti-circle-filled" style="color:#4ade80;font-size:8px;vertical-align:1px"></i> Live — Updated 14 min ago</span>
+      <div class="dh-avatar" aria-label="User initials">MR</div>
+    </div>
+  </div>
+
+  <div class="dh-main">
+
+    <div class="dh-section-label">Forecast overview — week of Jun 30, 2026</div>
+
+    <div class="dh-kpi-grid">
+      <div class="dh-kpi">
+        <div class="kpi-accent-line" style="background:#3a8fe8"></div>
+        <div class="dh-kpi-label">Predicted hospitalizations<br>next week</div>
+        <div class="dh-kpi-value">284</div>
+        <div class="dh-kpi-sub">
+          <span class="dh-kpi-badge badge-danger"><i class="ti ti-arrow-up" style="font-size:10px"></i> +18%</span>
+          <span style="color:#5c7a9e;font-size:11px">vs. last week</span>
+        </div>
+      </div>
+      <div class="dh-kpi">
+        <div class="kpi-accent-line" style="background:#e24b4a"></div>
+        <div class="dh-kpi-label">Bed capacity<br>risk</div>
+        <div class="dh-kpi-value" style="color:#a02020">High</div>
+        <div class="dh-kpi-sub">
+          <span class="dh-kpi-badge badge-danger">87% projected</span>
+        </div>
+      </div>
+      <div class="dh-kpi">
+        <div class="kpi-accent-line" style="background:#eda100"></div>
+        <div class="dh-kpi-label">Staffing<br>risk</div>
+        <div class="dh-kpi-value" style="color:#8a5e00">Moderate</div>
+        <div class="dh-kpi-sub">
+          <span class="dh-kpi-badge badge-warning">+12 FTEs needed</span>
+        </div>
+      </div>
+      <div class="dh-kpi">
+        <div class="kpi-accent-line" style="background:#1baf7a"></div>
+        <div class="dh-kpi-label">Forecast<br>confidence</div>
+        <div class="dh-kpi-value" style="color:#1a6e3a">82%</div>
+        <div class="dh-kpi-sub">
+          <span class="dh-kpi-badge badge-success">Strong signal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dh-card" style="margin-bottom:1.25rem">
+      <div class="dh-card-header">
+        <div>
+          <div class="dh-card-title">Hospitalization trend &amp; 7-day forecast</div>
+          <div style="font-size:11px;color:#5c7a9e;margin-top:2px">Daily admissions — Jun 2 through Jul 6</div>
+        </div>
+        <span class="dh-card-chip"><i class="ti ti-chart-line" style="font-size:12px;vertical-align:-1px"></i> AI forecast active</span>
+      </div>
+      <div style="display:flex;gap:16px;margin-bottom:12px;font-size:12px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:2px;background:#2a78d6;display:inline-block;border-radius:2px"></span><span style="color:#5c7a9e">Actual</span></span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:2px;background:#eda100;display:inline-block;border-radius:2px;border-top:2px dashed #eda100"></span><span style="color:#5c7a9e">Model predicted</span></span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:8px;background:#e6f1fb;display:inline-block;border-radius:2px;border:0.5px solid #b5d4f4"></span><span style="color:#5c7a9e">Forecast window</span></span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="mainChart" role="img" aria-label="Line chart showing actual hospitalizations, model-predicted values, and a 7-day forecast window. Trend is rising with a peak forecast around 290 admissions.">Actual hospitalizations have risen from 198 to 241 over the past three weeks. The forecast projects 284 admissions next week.</canvas>
+      </div>
+    </div>
+
+    <div class="dh-grid-2">
+      <div class="dh-card">
+        <div class="dh-card-header">
+          <div class="dh-card-title"><i class="ti ti-clipboard-list" style="color:#3a8fe8;font-size:15px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Resource allocation recommendations</div>
+          <span style="font-size:11px;color:#5c7a9e">4 active alerts</span>
+        </div>
+        <div class="dh-rec-list">
+          <div class="dh-rec-item rec-red">
+            <div class="dh-rec-icon"><i class="ti ti-bed" aria-hidden="true"></i></div>
+            <div class="dh-rec-content">
+              <div class="dh-rec-title">Prepare additional staffed beds</div>
+              <div class="dh-rec-desc">Open 18–22 surge beds in overflow units by Fri Jun 28. Capacity projected to reach 87%.</div>
+            </div>
+            <span class="dh-rec-priority p-high">High</span>
+          </div>
+          <div class="dh-rec-item rec-amber">
+            <div class="dh-rec-icon"><i class="ti ti-lungs" aria-hidden="true"></i></div>
+            <div class="dh-rec-content">
+              <div class="dh-rec-title">Increase respiratory care staffing</div>
+              <div class="dh-rec-desc">Schedule 6–8 additional RRT staff shifts Jul 1–3. Respiratory admissions trending +23%.</div>
+            </div>
+            <span class="dh-rec-priority p-high">High</span>
+          </div>
+          <div class="dh-rec-item rec-blue">
+            <div class="dh-rec-icon"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i></div>
+            <div class="dh-rec-content">
+              <div class="dh-rec-title">Monitor ICU utilization</div>
+              <div class="dh-rec-desc">ICU is at 74%. Flag for daily review; initiate step-down protocols if threshold crossed.</div>
+            </div>
+            <span class="dh-rec-priority p-med">Medium</span>
+          </div>
+          <div class="dh-rec-item rec-teal">
+            <div class="dh-rec-icon"><i class="ti ti-file-description" aria-hidden="true"></i></div>
+            <div class="dh-rec-content">
+              <div class="dh-rec-title">Review surge protocols</div>
+              <div class="dh-rec-desc">Confirm ED diversion thresholds and inter-facility transfer agreements before Jul 1.</div>
+            </div>
+            <span class="dh-rec-priority p-med">Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="dh-card" style="margin-bottom:12px">
+          <div class="dh-card-header">
+            <div class="dh-card-title"><i class="ti ti-world" style="color:#3a8fe8;font-size:15px;vertical-align:-2px;margin-right:5px" aria-hidden="true"></i>Public health context signals</div>
+          </div>
+          <div class="dh-signals-grid">
+            <div class="dh-signal-item">
+              <div class="dh-signal-label">Symptom search trend</div>
+              <div class="dh-signal-row">
+                <div class="dh-signal-val">↑ High</div>
+                <span class="dh-kpi-badge badge-danger" style="font-size:10px">+34%</span>
+              </div>
+              <div class="dh-signal-bar-wrap"><div class="dh-signal-bar" style="width:78%;background:#e24b4a"></div></div>
+            </div>
+            <div class="dh-signal-item">
+              <div class="dh-signal-label">ICU utilization</div>
+              <div class="dh-signal-row">
+                <div class="dh-signal-val">74%</div>
+                <span class="dh-kpi-badge badge-warning" style="font-size:10px">Watch</span>
+              </div>
+              <div class="dh-signal-bar-wrap"><div class="dh-signal-bar" style="width:74%;background:#eda100"></div></div>
+            </div>
+            <div class="dh-signal-item">
+              <div class="dh-signal-label">Mobility trend</div>
+              <div class="dh-signal-row">
+                <div class="dh-signal-val">↑ +11%</div>
+                <span class="dh-kpi-badge badge-info" style="font-size:10px">Rising</span>
+              </div>
+              <div class="dh-signal-bar-wrap"><div class="dh-signal-bar" style="width:60%;background:#2a78d6"></div></div>
+            </div>
+            <div class="dh-signal-item">
+              <div class="dh-signal-label">Population vulnerability</div>
+              <div class="dh-signal-row">
+                <div class="dh-signal-val">Moderate</div>
+                <span class="dh-kpi-badge badge-warning" style="font-size:10px">Index 0.58</span>
+              </div>
+              <div class="dh-signal-bar-wrap"><div class="dh-signal-bar" style="width:58%;background:#eda100"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dh-uncertainty-card">
+          <div class="dh-uncertainty-title">
+            <i class="ti ti-info-circle" aria-hidden="true"></i>
+            Model uncertainty &amp; methodology
+          </div>
+          <div class="dh-uncertainty-body">
+            This forecast combines 24 months of admission history, rolling 14-day epidemiological trends, regional mobility data, and population vulnerability indices. Predictions reflect probabilistic estimates — not guaranteed outcomes. Confidence intervals widen beyond the 7-day horizon. Decision support is intended for operational planning only and does not constitute clinical guidance.
+          </div>
+          <div class="dh-uncertainty-tags">
+            <span class="dh-tag">Historical trends</span>
+            <span class="dh-tag">Mobility data</span>
+            <span class="dh-tag">Epi signals</span>
+            <span class="dh-tag">Vulnerability index</span>
+            <span class="dh-tag">±12% CI at 7d</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dh-disclaimer">
+      DecisioHealth provides operational forecasting support only. All outputs are simulated projections for capacity planning purposes. This tool does not diagnose, treat, or provide clinical recommendations. Clinicians and administrators retain full decision-making authority.
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const labels = [
+  'Jun 2','Jun 4','Jun 6','Jun 8','Jun 10','Jun 12','Jun 14',
+  'Jun 16','Jun 18','Jun 20','Jun 22','Jun 24','Jun 26',
+  'Jun 28','Jun 30','Jul 2','Jul 4','Jul 6'
+];
+
+const actual = [198, 203, 207, 212, 218, 215, 220, 224, 229, 233, 237, 241, 244, null, null, null, null, null];
+const modeled = [200, 204, 208, 213, 217, 216, 221, 223, 228, 232, 236, 240, 243, 252, 265, 275, 284, 291];
+const forecastFill = [null, null, null, null, null, null, null, null, null, null, null, null, 244, 252, 265, 275, 284, 291];
+
+const ctx = document.getElementById('mainChart');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'Actual admissions',
+        data: actual,
+        borderColor: '#2a78d6',
+        borderWidth: 2,
+        pointBackgroundColor: '#2a78d6',
+        pointRadius: (ctx) => actual[ctx.dataIndex] !== null ? 3 : 0,
+        pointHoverRadius: 5,
+        tension: 0.35,
+        spanGaps: false,
+      },
+      {
+        label: 'Model predicted',
+        data: modeled,
+        borderColor: '#eda100',
+        borderWidth: 2,
+        borderDash: [5, 3],
+        pointBackgroundColor: '#eda100',
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        tension: 0.35,
+        fill: false,
+      },
+      {
+        label: 'Forecast window',
+        data: forecastFill,
+        borderColor: 'transparent',
+        backgroundColor: 'rgba(58,143,232,0.10)',
+        borderWidth: 0,
+        pointRadius: 0,
+        fill: 'origin',
+        tension: 0.35,
+        spanGaps: false,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#fff',
+        titleColor: '#0f2d5c',
+        bodyColor: '#5c7a9e',
+        borderColor: '#d0dcec',
+        borderWidth: 1,
+        padding: 10,
+        callbacks: {
+          label: (ctx) => {
+            if (ctx.dataset.label === 'Forecast window') return null;
+            const v = ctx.raw;
+            if (v === null) return null;
+            return ` ${ctx.dataset.label}: ${Math.round(v)}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: '#e8eef5', lineWidth: 0.5 },
+        ticks: {
+          color: '#5c7a9e', font: { size: 10 },
+          maxRotation: 0,
+          autoSkip: true, maxTicksLimit: 9
+        },
+        border: { color: '#d0dcec' }
+      },
+      y: {
+        min: 175,
+        max: 320,
+        grid: { color: '#e8eef5', lineWidth: 0.5 },
+        ticks: {
+          color: '#5c7a9e', font: { size: 10 },
+          callback: v => Math.round(v)
+        },
+        border: { color: '#d0dcec' },
+        title: {
+          display: true,
+          text: 'Daily admissions',
+          color: '#5c7a9e', font: { size: 10 }
+        }
+      }
+    }
+  }
+});
+</script>
